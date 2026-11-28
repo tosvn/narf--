@@ -221,15 +221,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const em = document.getElementById("iEmail").value.trim();
       const msg = document.getElementById("iMessage").value.trim();
 
-      if (!fn || !ln || !em || !em.includes("@") || !msg) {
+      if (!involvedForm.checkValidity() || !fn || !ln || !em || !msg) {
         involvedStatus.textContent = "Please complete all required fields (First Name, Last Name, Email, Message).";
         involvedStatus.className = "form-status err";
         return;
       }
 
-      involvedStatus.textContent = `Thank you, ${fn} ${ln}! Your message has been sent.`;
-      involvedStatus.className = "form-status ok";
-      involvedForm.reset();
+      involvedStatus.textContent = "This form is not connected yet. Your message has not been sent.";
+      involvedStatus.className = "form-status err";
     });
   }
 });
